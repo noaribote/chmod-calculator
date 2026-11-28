@@ -1,76 +1,146 @@
-# En quoi consiste ce site web ?
+<div align="center">
 
-Ce site web est à titre pédagogique. A la fois utile pour les utilisateurs de Linux tels que les étudiants et les professionnels. N'ayez plus aucune appréhension avec la commande ``chmod [permissions] [cible]``.
+# 🛡️ CHMOD Calculator
 
-Ce site web est également déployé à titre démonstratif de ce qui est faisable avec les bases du web.
+**Calculateur pédagogique pour convertir les permissions Linux entre notation symbolique et octale, et préparer une commande `chmod`.**
 
-[Vous pouvez consulter le site web déployé avec Netlify ici](https://chmod-calculator.netlify.app/)
+![type](https://img.shields.io/badge/type-Site%20web-blue)
+![Hébergement](https://img.shields.io/badge/hébergement-Netlify-brightgreen)
 
-# Comment fonctionne CHMOD Calculator ?
+[Ouvrir le site](https://chmod-calculator.netlify.app/) · [Code source](https://github.com/noaribote/chmod-calculator)
 
-C'est assez simple.
+![aperçu](public/image.png)
 
-Chaque liste de permissions Linux sont représentées par ces suites de caractères :
-``-r-x------``
-``drw-rw-r--``
-...
+</div>
 
-en réalité, il prennent tous comme pattern celui ci : ``-rwxrwxrwx`` ou ``drwxrwxrwx``
+---
 
-> Le ``d`` signifie seulement que le document est un dossier.
-> Le ``-`` est juste l'absence de permission.
-> Les ``r`` correspondent à la permission de __Lire__ le document (read).
-> Les ``w`` correspondent à la permission de __Modifier__ le document (write).
-> Les ``x`` correspondent à la permission d'__Exécuter__ le document (execute).
+## Sommaire
 
-Pour la suite ``rwxrwxrwx`` il faut savoir qu'il est divisé en 3 parties :
-- ``rwx`` ``rwx`` et ``rwx``
-1) le premier désigne les permissions du **propriétaire** du document
-2) le deuxième désigne les permissions du **groupe**
-3) le troisième désigne les permissions des **autres**
+- [Pourquoi ce projet ?](#pourquoi-ce-projet-)
+- [Fonctionnalités](#fonctionnalités)
+- [Stack technique](#stack-technique)
+- [Démarrage rapide](#démarrage-rapide)
+- [Utilisation](#utilisation)
+- [Comprendre les permissions CHMOD](#comprendre-les-permissions-chmod)
+- [Structure du projet](#structure-du-projet)
+- [Publication](#publication)
+- [Auteur](#auteur)
 
-Concentrons nous davantage sur les valeurs ``r`` ``w`` et ``x`` :
-- ``r`` a pour valeur **4**
-- ``w`` a pour valeur **2**
-- ``x`` a pour valeur **1**
+## Pourquoi ce projet ?
 
-Ces valeurs octales (0 à 7) sont activées par binaire. En effet, quand on lit ``drwxrwxrwx`` nous lisons en réalité ``1111111111``.
+CHMOD Calculator est un site à titre pédagogique, utile aux utilisateurs de Linux, notamment aux étudiants et aux professionnels. Il aide à aborder sans appréhension la commande `chmod [permissions] [cible]`.
 
-Par exemple :
-- ``-rw-r-----`` = ``0110100000``
+Le site est également déployé à titre démonstratif de ce qu’il est possible de réaliser avec les bases du web.
 
-**Le mieux est de fermer les yeux sur la première valeur (``d``) puisqu'elle est gérée automatiquement par Linux.**
+## Fonctionnalités
 
-De ce fait, si notre permission ressemble à ``0110100100`` alors les valeurs utilisées sont **4**, **2**, **4** et **4**.
+- Convertir une permission entre notation octale et symbolique.
+- Modifier les permissions du propriétaire, du groupe et des autres à l’aide de cases à cocher.
+- Afficher la commande `chmod` correspondante et la copier en cliquant dessus.
+- Consulter un terminal de démonstration interactif.
+- Ouvrir le calculateur et le terminal dans une interface de bureau simulée.
 
-Cependant il faut toujours garder à l'esprit que nos valeurs sont séparés en 3 parties. Il faut donc additionner les valeurs obtenues par le binaire entre groupe.
+## Stack technique
 
-Dans notre situation ce sera :
-- **4** + **2** = **6**
-- **4**
-- **4**
+| Partie | Technologies et rôle |
+| --- | --- |
+| Système de permissions | Linux et commande `chmod`; le projet explique les permissions symboliques `rwx` et leur conversion en notation octale pour le propriétaire, le groupe et les autres. |
+| Structure et interface | HTML et CSS |
+| Calculs et interactions | JavaScript natif avec modules ES |
+| Effet d’arrière-plan | Particles.js, bibliothèque incluse dans `lib/` |
+| Icônes | Font Awesome et CoreUI Icons, chargés depuis des CDN |
+| Publication | Netlify; le projet peut aussi être ouvert directement dans un navigateur |
+| Référencement (SEO) | Métadonnées `author` et `description`, titre de page, `robots.txt` et `sitemap.xml` pour les robots d’indexation. |
 
-La finalité de ces opérations n'est plus que la concaténation de ces résultats : **644** (**6** + **4** + **4**).
-Que nous pourrons utiliser dans la commande tel que : ``chmod 644 [document cible]`` .
+## Démarrage rapide
 
-### Un dernier exemple pour la route ?
+### Prérequis
 
-Nous voulons que __code.js__ soit lisible et modifiable par tous mais que son exécution ne soit possible que par son propriétaire.
+- Un navigateur web récent.
+- Une connexion Internet pour charger les icônes depuis les CDN.
 
-1) En d'autres termes nous voulons cette permission : ``-rwx-rw-rw-``
-2) Pour se faire on regarde le binaire : ``01110110110``
-3) Maintenant, en divisant les groupes, les valeurs associées de chaque bit à ``1`` :
-**0 421 42 42**
+### Lancer le projet (~1 minute)
 
-4) On additionne les valeurs par groupe :
-- **4** + **2** + **1** = **7**
-- **4** + **2** = **6**
-- **4** + **2** = **6**
+1. Ouvrez le dossier extrait de l’archive contenant le projet.
+2. Cliquez sur `index.html`.
 
-5) On concatène : **7** + **6** + **6** = **766**
-6) Et enfin, on prépare notre commande : ``chmod 766 code.js``
+Le projet ne nécessite ni installation de dépendances ni compilation pour être consulté localement.
 
-# Lancer le projet (~1 minute) :
+## Utilisation
 
-1) Ouvrez le dossier extrait de son archive contenant le projet
-2) Cliquez sur "index.html"
+La fenêtre du calculateur présente les champs **Numeric** et **Symbolic**. Saisissez une permission octale de trois chiffres (par exemple `755`) ou une permission symbolique de neuf caractères (par exemple `rwxr-xr-x`) : l’autre représentation, les cases à cocher et la commande `chmod` sont mises à jour. Vous pouvez aussi régler les permissions avec les cases du propriétaire, du groupe et des autres. Cliquez sur la commande affichée pour la copier.
+
+L’icône de terminal ouvre un terminal de démonstration. L’icône du globe ouvre le dépôt GitHub du projet.
+
+## Comprendre les permissions CHMOD
+
+Les listes de permissions Linux sont représentées par des suites de caractères comme `-r-x------` ou `drw-rw-r--`. Elles suivent le motif `-rwxrwxrwx` ou `drwxrwxrwx` :
+
+- `d` indique que le document est un dossier.
+- `-` indique l’absence de permission.
+- `r` correspond à la permission de **lire** le document (read).
+- `w` correspond à la permission de **modifier** le document (write).
+- `x` correspond à la permission d’**exécuter** le document (execute).
+
+La suite `rwxrwxrwx` est divisée en trois groupes `rwx` : le premier désigne les permissions du **propriétaire**, le deuxième celles du **groupe** et le troisième celles des **autres**.
+
+Chaque lettre a une valeur : `r` vaut **4**, `w` vaut **2** et `x` vaut **1**. Ces valeurs forment les chiffres octaux de 0 à 7. Dans la représentation binaire complète, une permission telle que `drwxrwxrwx` correspond à `1111111111`. Pour le calcul CHMOD, la première position `d` (ou `-`) décrit le type de document et est gérée automatiquement par Linux; on ne garde donc que les neuf bits de permissions.
+
+Par exemple, `-rw-r-----` correspond aux neuf bits `110100000`. Pour `0110100100` (en ignorant le premier caractère de type), les bits actifs portent les valeurs **4**, **2**, **4** et **4**. On les additionne par groupe :
+
+- Propriétaire : **4 + 2 = 6**
+- Groupe : **4**
+- Autres : **4**
+
+On concatène les résultats pour obtenir **644**, utilisable dans la commande `chmod 644 [document cible]`.
+
+### Exemple : `code.js`
+
+Nous voulons que `code.js` soit lisible et modifiable par tous, mais que son exécution ne soit possible que par son propriétaire.
+
+1. La permission voulue est `-rwx-rw-rw-`.
+2. Le binaire correspondant, avec le caractère de type, est `01110110110`.
+3. En divisant les groupes, les valeurs associées à chaque bit `1` sont **0 421 42 42**.
+4. On additionne les valeurs par groupe :
+   - Propriétaire : **4 + 2 + 1 = 7**
+   - Groupe : **4 + 2 = 6**
+   - Autres : **4 + 2 = 6**
+5. On concatène : **7 + 6 + 6 = 766**.
+6. La commande est `chmod 766 code.js`.
+
+## Structure du projet
+
+```text
+.
+├── assets/
+│   ├── css/
+│   │   ├── src/                       # Règles responsive et animations
+│   │   ├── main.css                   # Styles de l’interface principale
+│   │   ├── nav.css                    # Styles de navigation
+│   │   ├── style.css                  # Feuille de styles principale et imports
+│   │   └── terminal.css               # Styles du terminal de démonstration
+│   ├── images/                        # Arrière-plan et icônes Linux
+│   └── scripts/
+│       ├── functions/functions.js     # Conversions symbolique/octale et cases
+│       ├── calculator.js              # Calculateur et copie de commande
+│       ├── nav_buttons.js             # Ouverture et fermeture des fenêtres
+│       └── terminal.js                # Terminal de démonstration
+├── lib/                               # Bibliothèque Particles.js incluse
+├── exemples readme/                   # Exemples de structure de README
+├── .htaccess                          # Règles Apache, HTTPS et réécriture d’URL
+├── favicon.ico
+├── favicon.png
+├── index.html                         # Point d’entrée du site
+├── robots.txt
+├── sitemap.xml
+└── README.md
+```
+
+## Publication
+
+Le site est déployé sur Netlify : [chmod-calculator.netlify.app](https://chmod-calculator.netlify.app/). Le fichier `.htaccess` contient également des règles destinées à Apache : redirection HTTP vers HTTPS, réécriture d’URL sans extension HTML et filtrage de certains paramètres de requête.
+
+## Auteur
+
+**RIBOTE--MORAL Noa** : [Portfolio](https://www.noaribote.fr) · [GitHub](https://github.com/noaribote)
