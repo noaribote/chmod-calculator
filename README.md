@@ -25,7 +25,7 @@
 - [Comprendre les permissions CHMOD](#comprendre-les-permissions-chmod)
 - [Structure du projet](#structure-du-projet)
 - [Publication](#publication)
-- [Auteur](#auteur)
+- [Auteur et Licence](#auteur-et-licence)
 
 ## Pourquoi ce projet ?
 
@@ -141,6 +141,8 @@ Nous voulons que `code.js` soit lisible et modifiable par tous, mais que son ex�
 
 Le site est déployé sur Netlify : [chmod-calculator.netlify.app](https://chmod-calculator.netlify.app/). Le fichier `.htaccess` contient également des règles destinées à Apache : redirection HTTP vers HTTPS, réécriture d’URL sans extension HTML et filtrage de certains paramètres de requête.
 
-## Auteur
+## Auteur et Licence
 
-**RIBOTE--MORAL Noa** : [Portfolio](https://www.noaribote.fr) · [GitHub](https://github.com/noaribote)
+**RIBOTE--MORAL Noa** : [Portfolio](https://noaribote.fr) · [LinkedIn](https://www.linkedin.com/in/ribote-noa)
+
+Le projet est distribué sous licence MIT. Consultez le fichier [LICENSE](LICENSE) pour en connaître les conditions.
